@@ -1,3 +1,5 @@
+#![deny(warnings)]
+
 use base64::Engine;
 use blake2::{Blake2s, Digest, digest};
 use bytes::Bytes;
@@ -12,7 +14,7 @@ type ContentHasher = Blake2s<digest::consts::U6>;
 
 pub type ContentHash = [u8; {
     let bytes_len: usize = <<ContentHasher as digest::OutputSizeUser>::OutputSize as digest::typenum::ToInt<usize>>::INT;
-    assert!(bytes_len % 3 == 0);
+    assert!(bytes_len.is_multiple_of(3));
     bytes_len * 4 / 3
 }];
 
@@ -161,7 +163,7 @@ pub async fn watch_url(mut client: impl OriginHttpClient) -> ! {
                 let hash_bytes = ContentHasher::digest(&contents);
                 let mut hash = ContentHash::default();
                 let hash_len = base64::engine::general_purpose::URL_SAFE_NO_PAD
-                    .encode_slice(&hash_bytes, &mut hash);
+                    .encode_slice(hash_bytes, &mut hash);
                 debug_assert_eq!(hash_len, Ok(hash.len()));
 
                 if last_hash != hash {
@@ -175,18 +177,17 @@ pub async fn watch_url(mut client: impl OriginHttpClient) -> ! {
                     // last_fetched uses our local clock, so turn both
                     // into "seconds before now" in the appropriate
                     // clock domain before comparing them.
-                    if let Some(last_modified) = last_modified {
-                        if let Ok(last_modified_age) = date.duration_since(last_modified.into()) {
+                    if let Some(last_modified) = last_modified 
+                        && let Ok(last_modified_age) = date.duration_since(last_modified.into()) {
                             let last_modified_age =
                                 last_modified_age.saturating_add(Duration::from_secs(age));
                             if let Ok(last_fetched_age) = request_time.duration_since(last_fetched)
-                            {
-                                if last_modified_age < last_fetched_age {
+                                && last_modified_age < last_fetched_age {
                                     last_changed -= last_modified_age;
                                 }
-                            }
+                            
                         }
-                    }
+                    
 
                     client.changed(Page {
                         contents,
@@ -266,14 +267,13 @@ fn compute_age(
     request_time: SystemTime,
     response_time: SystemTime,
 ) -> u64 {
-    let age_value = parse::<u64>(headers, header::AGE).unwrap_or(0);
+    let age_value: u64 = parse::<u64>(headers, header::AGE).unwrap_or(0);
 
-    let response_delay = response_time
+    let response_delay: u64 = response_time
         .duration_since(request_time)
         .map_or(0, |d| d.as_secs());
-    let corrected_age_value = age_value.saturating_add(response_delay);
-
-    corrected_age_value
+    
+    return age_value.saturating_add(response_delay);
 }
 
 fn parse<T: std::str::FromStr>(headers: &header::HeaderMap, name: header::HeaderName) -> Option<T> {
