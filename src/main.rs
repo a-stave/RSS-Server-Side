@@ -273,7 +273,7 @@ fn compute_age(
     let response_delay: u64 = response_time
         .duration_since(request_time)
         .map_or(0, |d| d.as_secs());
-    return age_value.saturating_add(response_delay);
+    age_value.saturating_add(response_delay)
 }
 
 fn parse<T: std::str::FromStr>(headers: &header::HeaderMap, name: header::HeaderName) -> Option<T> {
