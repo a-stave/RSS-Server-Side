@@ -49,6 +49,30 @@ cargo run
 cargo run --release
 ```
 
+#### Creating a dev database (WIP)
+
+This tool is intended for use with PostgreSQL. Scripts for setting up a development database are included in the `devdb.sh` file and should be used to ensure your local version is compatible with the rest of the team's.
+
+```
+// Initialize a local database
+./devdb.sh init
+
+// Start an existing development database
+./devdb.sh start
+
+// Connect to a running development database
+./devdb.sh connect
+
+// Check the status of a development database
+./devdb.sh status
+
+// Stop a running development database
+./devdb.sh stop
+
+// Force deletion of an existing development database (5 second wait)
+./devdb.sh delete
+```
+
 <br />
 
 ### Build Configuration (WIP)
