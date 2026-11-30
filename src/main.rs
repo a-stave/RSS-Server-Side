@@ -177,19 +177,18 @@ pub async fn watch_url(mut client: impl OriginHttpClient) -> ! {
                     // last_fetched uses our local clock, so turn both
                     // into "seconds before now" in the appropriate
                     // clock domain before comparing them.
-                    if let Some(last_modified) = last_modified 
-                        && let Ok(last_modified_age) = date.duration_since(last_modified.into()) 
+                    if let Some(last_modified) = last_modified
+                        && let Ok(last_modified_age) = date.duration_since(last_modified.into())
+                    {
+                        let last_modified_age =
+                            last_modified_age.saturating_add(Duration::from_secs(age));
+
+                        if let Ok(last_fetched_age) = request_time.duration_since(last_fetched)
+                            && last_modified_age < last_fetched_age
                         {
-                            let last_modified_age =
-                                last_modified_age.saturating_add(Duration::from_secs(age));
-                            if let Ok(last_fetched_age) = request_time.duration_since(last_fetched)
-                                && last_modified_age < last_fetched_age 
-                                {
-                                    last_changed -= last_modified_age;
-                                }
-                            
+                            last_changed -= last_modified_age;
                         }
-                    
+                    }
 
                     client.changed(Page {
                         contents,
