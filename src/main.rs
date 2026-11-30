@@ -178,11 +178,13 @@ pub async fn watch_url(mut client: impl OriginHttpClient) -> ! {
                     // into "seconds before now" in the appropriate
                     // clock domain before comparing them.
                     if let Some(last_modified) = last_modified 
-                        && let Ok(last_modified_age) = date.duration_since(last_modified.into()) {
+                        && let Ok(last_modified_age) = date.duration_since(last_modified.into()) 
+                        {
                             let last_modified_age =
                                 last_modified_age.saturating_add(Duration::from_secs(age));
                             if let Ok(last_fetched_age) = request_time.duration_since(last_fetched)
-                                && last_modified_age < last_fetched_age {
+                                && last_modified_age < last_fetched_age 
+                                {
                                     last_changed -= last_modified_age;
                                 }
                             
@@ -272,7 +274,6 @@ fn compute_age(
     let response_delay: u64 = response_time
         .duration_since(request_time)
         .map_or(0, |d| d.as_secs());
-    
     return age_value.saturating_add(response_delay);
 }
 
