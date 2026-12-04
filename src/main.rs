@@ -1,5 +1,17 @@
 #![deny(warnings)]
 
+/*
+we can assume the following env vars are set, all the following are real values I got when running via 'make run'.
+
+DATABASE_URL=postgres://postgres:hbUxndaz6vZEt8n82Mox5wt7@127.0.0.1:54687/dev
+PGHOST=127.0.0.1
+PGPORT=54687
+PGUSER=postgres
+PGPASSWORD=hbUxndaz6vZEt8n82Mox5wt7
+PGDATABASE=dev
+
+*/
+
 use std::convert::Infallible;
 use std::net::SocketAddr;
 
