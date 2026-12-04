@@ -1,7 +1,21 @@
 #![deny(warnings)]
 
+/*
+we can assume the following env vars are set, all the following are real values I got when running via 'make run'.
+
+DATABASE_URL=postgres://postgres:hbUxndaz6vZEt8n82Mox5wt7@127.0.0.1:54687/dev
+PGHOST=127.0.0.1
+PGPORT=54687
+PGUSER=postgres
+PGPASSWORD=hbUxndaz6vZEt8n82Mox5wt7
+PGDATABASE=dev
+
+*/
 use base64::Engine;
 use blake2::{Blake2s, Digest, digest};
+//usestd::convert::Infallible;
+//usestd::net::SocketAddr;
+
 use bytes::Bytes;
 use http::{StatusCode, header};
 use http_body_util::BodyExt;
@@ -9,7 +23,8 @@ use httpdate::HttpDate;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime};
 use tokio::time::Instant;
-
+//for the db interface
+#[allow(dead_code)]
 mod db;
 
 type ContentHasher = Blake2s<digest::consts::U6>;

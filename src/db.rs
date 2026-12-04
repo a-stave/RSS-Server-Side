@@ -54,12 +54,3 @@ impl DB {
 //... Query
 //}
 //}
-
-//Temp test with placeholder connection string
-async fn test() -> Result<(), sqlx::Error> {
-    let connection_string = "postgres://user:password@localhost";
-
-    let _db = DB::new(connection_string.to_string()).await?;
-
-    Ok(())
-}

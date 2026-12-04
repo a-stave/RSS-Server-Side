@@ -37,6 +37,6 @@ tokio = { version = "1", features = ["full"] }
 http-body-util = "0.1"
 hyper-util = { version = "0.1", features = ["full"] }
 bytes = "1.12.1"
-pretty_env_logger = "0.5.0"
+pretty_env_logger = "0.6.0"
 reqwest = { version = "0.12.22", default-features = false, features = ["http2", "rustls-tls-native-roots"] }
 serde = { version = "1.0", features = ["derive"] }
