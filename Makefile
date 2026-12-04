@@ -1,4 +1,4 @@
-.PHONY: all setup build run test lint fmt ci clean db-init db-reset db-status db-shell db-reset db-clean
+.PHONY: all setup build run test lint fmt ci clean db-init db-reset db-status db-shell db-clean
 
 MINIPG_VERSION := 0.4
 MINIPG := .local/bin/minipg
