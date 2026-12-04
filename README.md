@@ -78,7 +78,7 @@ make db-reset
 make db-clean
 ```
 
-Note: Currently automatic database provisioning currently supports Linux x86-64.
+Note: Currently database provisioning only supports Linux x86-64.
 
 <br />
 
