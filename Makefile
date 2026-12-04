@@ -21,15 +21,21 @@ test: db-init
 	$(MINIPG) run $(PGDB) --stop -- cargo test
 
 lint:
-	cargo clippy --all-targets -- -D warnings
+	cargo clippy --locked --all-targets --all-features -- -D warnings
+
+lint:
+	cargo clippy --locked --all-targets --all-features -- -D warnings
 
 fmt:
 	cargo fmt --all
 
-# NOTE: Act is a CLI for running GitHub actions on a local device by spinning up a Docker container.
-# It is kinda heavy, but optional, so I'm not entirely sure if we should keep it or not.
+fmt-check:
+	cargo fmt --check
+
 ci:
-	act ci
+	fmt-check
+	lint
+
 
 clean:
 	cargo clean
