@@ -32,9 +32,7 @@ fmt:
 fmt-check:
 	cargo fmt --check
 
-ci:
-	fmt-check
-	lint-check
+ci: fmt-check lint-check build test
 
 clean:
 	cargo clean
