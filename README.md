@@ -36,18 +36,49 @@ cd RSS-Server-Side
 
 [TODO: If we turn this into a crate or docker image add those here; `curl`, `wget`, and `brew` are also popular, but haven't looked into what that entails. See []]
 
-### Building & Running (WIP)
+### Building & Running
 
+The project uses Cargo for compilation and Make for development automation.
+A local PostgreSQL database is automatically provisioned via minipg.
+
+```bash
+# Install dependencies and initialize the database
+make setup
+
+# Build the project
+make build
+
+# Run the application and database
+make run
+
+# Run tests
+make test
+
+# Format and lint the project
+make fmt
+make lint
 ```
-// Build the project
-cargo build
 
-// Run the project
-cargo run
+The database automatically starts and stops alongside the application during
+normal operation. Database contents persist between runs.
 
-// Run a release build
-cargo run --release
+### Database Management
+
+```bash
+# Open an interactive PostgreSQL shell
+make db-shell
+
+# Check database status
+make db-status
+
+# Reset the database (deletes all existing data)
+make db-reset
+
+# Remove the database and its executable
+make db-clean
 ```
+
+Note: Currently automatic database provisioning currently supports Linux x86-64.
 
 <br />
 
