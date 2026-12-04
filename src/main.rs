@@ -10,6 +10,8 @@ use serde::{Deserialize, Serialize};
 use std::time::{Duration, SystemTime};
 use tokio::time::Instant;
 
+mod db;
+
 type ContentHasher = Blake2s<digest::consts::U6>;
 
 pub type ContentHash = [u8; {
