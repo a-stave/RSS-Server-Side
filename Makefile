@@ -1,4 +1,4 @@
-.PHONY: all setup build run test lint fmt ci clean db-init db-reset db-status db-shell db-clean
+.PHONY: setup build run test lint-check lint fmt-check fmt ci clean db-init db-reset db-status db-shell db-clean
 
 MINIPG_VERSION := 0.4
 MINIPG := .local/bin/minipg
@@ -20,11 +20,11 @@ run: db-init build
 test: db-init
 	$(MINIPG) run $(PGDB) --stop -- cargo test
 
-lint:
+lint-check:
 	cargo clippy --locked --all-targets --all-features -- -D warnings
 
 lint:
-	cargo clippy --locked --all-targets --all-features -- -D warnings
+	cargo clippy --locked --all-targets --all-features --fix -- -D warnings
 
 fmt:
 	cargo fmt --all
@@ -34,8 +34,7 @@ fmt-check:
 
 ci:
 	fmt-check
-	lint
-
+	lint-check
 
 clean:
 	cargo clean
