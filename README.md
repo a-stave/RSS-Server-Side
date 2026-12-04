@@ -57,6 +57,9 @@ make test
 # Format and lint the project
 make fmt
 make lint
+
+# Will mimic our github action for ci
+make ci
 ```
 
 The database automatically starts and stops alongside the application during
