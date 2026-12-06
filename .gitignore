@@ -1,3 +1,4 @@
 # Compilation output from Cargo
 target/
 .local
+.env

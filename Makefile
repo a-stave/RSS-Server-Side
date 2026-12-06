@@ -1,10 +1,27 @@
+# safely loads env file so we dont error out
+ifneq (,$(wildcard ./.env))
+    include .env
+    export
+endif
+
+# allows for better bash syntax in make
+.ONESHELL:
+
 .PHONY: setup build run test lint-check lint fmt-check fmt ci clean db-init db-reset db-status db-shell db-clean
+
+# will set if not set by .env
+ARCH ?= amd64
+OS ?= linux
 
 MINIPG_VERSION := 0.4
 MINIPG := .local/bin/minipg
 PGDB := .local/dev.pgdb
-MINIPG_URL := https://github.com/progrium/minipg/releases/download/v$(MINIPG_VERSION)/minipg_$(MINIPG_VERSION)_linux_amd64.zip
-MINIPG_SHA256 := e6d94cfc49b5bd894a57860adef2ca96bd2ae8d6c8f23e3ef20fb34ec463e91b
+MINIPG_URL := https://github.com/progrium/minipg/releases/download/v$(MINIPG_VERSION)/minipg_$(MINIPG_VERSION)_$(OS)_$(ARCH).zip
+
+# dumb windows
+ifeq ($(OS),windows)
+	MINIPG := $(MINIPG).exe
+endif
 
 # ===================== Development stuff =====================
 
@@ -41,17 +58,18 @@ clean:
 
 # Will download the bin zip file, unzip it, and then init the database if we have it already.
 db-init:
-	@set -e; \
-	if [ ! -x "$(MINIPG)" ]; then \
-		mkdir -p .local/bin; \
-		curl -fL "$(MINIPG_URL)" -o .local/minipg.zip; \
-		echo "$(MINIPG_SHA256)  .local/minipg.zip" | sha256sum -c -; \
-		unzip -o .local/minipg.zip -d .local/bin; \
-		chmod +x "$(MINIPG)"; \
-		rm .local/minipg.zip; \
+	@set -e
+	if [ ! -f "$(MINIPG)" ]; then
+		mkdir -p .local/bin
+		curl -fL "$(MINIPG_URL)" -o .local/minipg.zip
+		unzip -o .local/minipg.zip -d .local/bin
+		if [ "$(OS)" != "windows" ]; then
+			chmod +x "$(MINIPG)"
+		fi
+		rm .local/minipg.zip
 	fi
-	@if [ ! -d "$(PGDB)" ]; then \
-		$(MINIPG) init "$(PGDB)"; \
+	if [ ! -d "$(PGDB)" ]; then
+		"$(MINIPG)" init "$(PGDB)"
 	fi
 
 db-shell: db-init
