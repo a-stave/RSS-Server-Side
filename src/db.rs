@@ -18,7 +18,7 @@ pub struct DB {
 }
 
 pub trait FeedRepository {
-    //
+    //Get a feed by its URL
     async fn get_feed(&self, url: &str) -> Result<Option<Feed>, sqlx::Error>;
     //     async fn get_feeds(&self, urls: &[String]) -> Vec<Feed>;
     //
@@ -49,8 +49,10 @@ impl DB {
     }
 }
 
-//impl FeedRepository for DB {
-//async fn get_feed(&self, url: &str) -> Result<Option<Feed>, sqlx::Error> {
-//... Query
-//}
-//}
+impl FeedRepository for DB {
+    async fn get_feed(&self, url: &str) -> Result<Option<Feed>, sqlx::Error> {
+        let feed = sqlx::query_as::<_, Feed>("SELECT * FROM feeds WHERE url = $1").bind(url).fetch_optional(&self.pool).await?;
+
+        Ok(feed)
+    }
+}
