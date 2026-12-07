@@ -58,18 +58,18 @@ clean:
 
 # Will download the bin zip file, unzip it, and then init the database if we have it already.
 db-init:
-	@set -e
-	if [ ! -f "$(MINIPG)" ]; then
-		mkdir -p .local/bin
-		curl -fL "$(MINIPG_URL)" -o .local/minipg.zip
-		unzip -o .local/minipg.zip -d .local/bin
-		if [ "$(OS)" != "windows" ]; then
-			chmod +x "$(MINIPG)"
-		fi
-		rm .local/minipg.zip
-	fi
-	if [ ! -d "$(PGDB)" ]; then
-		"$(MINIPG)" init "$(PGDB)"
+	@set -e; \
+	if [ ! -f "$(MINIPG)" ]; then \
+		mkdir -p .local/bin; \
+		curl -fL "$(MINIPG_URL)" -o .local/minipg.zip; \
+		unzip -o .local/minipg.zip -d .local/bin; \
+		if [ "$(OS)" != "windows" ]; then \
+			chmod +x "$(MINIPG)"; \
+		fi; \
+		rm .local/minipg.zip; \
+	fi; \
+	if [ ! -d "$(PGDB)" ]; then \
+		"$(MINIPG)" init "$(PGDB)"; \
 	fi
 
 db-shell: db-init
