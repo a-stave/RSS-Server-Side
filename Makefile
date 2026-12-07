@@ -13,6 +13,10 @@ endif
 ARCH ?= amd64
 OS ?= linux
 
+ifeq ($(OS),Windows_NT)
+	OS := windows
+endif
+
 MINIPG_VERSION := 0.4
 MINIPG := .local/bin/minipg
 PGDB := .local/dev.pgdb
