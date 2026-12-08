@@ -51,21 +51,26 @@ impl DB {
 }
 
 impl FeedRepository for DB {
-    
     async fn get_feed(&self, url: &str) -> Result<Option<Feed>, sqlx::Error> {
-        let feed = sqlx::query_as::<_, Feed>("SELECT * FROM feeds WHERE url = $1").bind(url).fetch_optional(&self.pool).await?;
+        let feed = sqlx::query_as::<_, Feed>("SELECT * FROM feeds WHERE url = $1")
+            .bind(url)
+            .fetch_optional(&self.pool)
+            .await?;
 
         Ok(feed)
     }
 
     async fn get_feeds(&self, urls: &[String]) -> Result<Vec<Feed>, sqlx::Error> {
-        let feeds = sqlx::query_as::<_, Feed>("SELECT * FROM feeds WHERE url = ANY($1)").bind(urls).fetch_all(&self.pool).await?;
+        let feeds = sqlx::query_as::<_, Feed>("SELECT * FROM feeds WHERE url = ANY($1)")
+            .bind(urls)
+            .fetch_all(&self.pool)
+            .await?;
 
         Ok(feeds)
     }
 }
 
-//-------- Testing suite -------------  
+//-------- Testing suite -------------
 #[cfg(test)]
 mod tests {
     //bring all items from parent mod into scope
@@ -74,12 +79,14 @@ mod tests {
     fn basic_test() {
         assert_eq!(2 + 2, 4);
     }
-    
+
     //asynchronous
     #[tokio::test]
     async fn test_get_feed() {
         let connection_string = std::env::var("DATABASE_URL").expect("DATABASE_URL has to be set");
-        let db = DB::new(connection_string).await.expect("Failed to connect to database");
+        let db = DB::new(connection_string)
+            .await
+            .expect("Failed to connect to database");
         let url = "https://example.com/rss";
 
         let result = db.get_feed(url).await.expect("Database query failed");
@@ -94,8 +101,13 @@ mod tests {
     #[tokio::test]
     async fn test_get_feed_not_found() {
         let connection_string = std::env::var("DATABASE_URL").expect("DATABASE_URL need to be set");
-        let db = DB::new(connection_string).await.expect("Failed to connect to db");
-        let result = db.get_feed("https://doesnt-exist.com/rss").await.expect("Database query failed");
+        let db = DB::new(connection_string)
+            .await
+            .expect("Failed to connect to db");
+        let result = db
+            .get_feed("https://doesnt-exist.com/rss")
+            .await
+            .expect("Database query failed");
 
         assert!(result.is_none());
     }
