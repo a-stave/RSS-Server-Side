@@ -80,8 +80,6 @@ make db-clean
 
 Note: Currently database provisioning only supports Linux x86-64.
 
-<br />
-
 ### Build Configuration (WIP)
 
 [TODO: Let user specify port, CORS, other stuff as well?]
@@ -90,23 +88,13 @@ Note: Currently database provisioning only supports Linux x86-64.
 | :-----------------------: | ----------- |
 |          `TODO`           | lorem ipsum |
 
-## Contributing
-
-In order to minimize issues, the team should adhere to the following:
-
-1. Always start a task from the most up-to-date `main` branch.
-2. Always develop in a feature branch. (Naming conventions below.)
-3. Where desirable, make sure you write unit tests within your source module. If your code breaks an existing integration test, you may patch the test yourself, or disable it and create an issue or communicate over the team Discord.
-4. Pull requests require at least **two** approving reviews and green tests before merging to `main`.
-
 <br />
 
-| Type          | Example              |
-| ------------- | -------------------- |
-| Feature       | `feat/caching`       |
-| Bug fix       | `fix/name-collision` |
-| Tests         | `test/log-to-CLI`    |
-| Documentation | `doc/readme`         |
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/a-stave/RSS-Server-Side/blob/main/CONTRIBUTING.md) for templates and procedures. This will help mitigate issues while collaborating together.
+
+<br />
 
 ## License
 
@@ -115,5 +103,4 @@ Copyright (C) 2026 The RSS-Server-Side Contributors
 This project is licensed under the GNU Affero General Public License, version 3 only
 (AGPL-3.0-only). See [LICENSE](LICENSE) for the full text.
 
-Because this is a network service, the AGPL requires that users interacting with a
-modified version over a network be offered the corresponding source code.
+Because this is a network service, the AGPL requires that users interacting with a modified version over a network be offered the corresponding source code.
