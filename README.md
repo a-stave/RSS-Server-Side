@@ -8,7 +8,7 @@ Welcome to _RSS Server-side,_ an open-source web server for monitoring web resou
 
 > **Note:** This project is being developed as part of PSU's CS Capstone, Fall-Winter cycle. Ownership of _RSS Server-side_ will revert to our sponsor at the conclusion of this cycle in March 2027!
 
-<br />
+<br/>
 
 ## Features
 
@@ -19,7 +19,7 @@ Welcome to _RSS Server-side,_ an open-source web server for monitoring web resou
 - Provide a browser-accessible API using Cross-Origin Resource Sharing (CORS).
 - Support self-hosted and "hub" deployments.
 
-<br />
+<br/>
 
 ## Installation
 
@@ -84,17 +84,17 @@ Note: Currently database provisioning only supports Linux x86-64.
 
 [TODO: Let user specify port, CORS, other stuff as well?]
 
-| Environment<br />Variable | Description |
-| :-----------------------: | ----------- |
-|          `TODO`           | lorem ipsum |
+| Environment<br/>Variable | Description |
+| :----------------------: | ----------- |
+|          `TODO`          | lorem ipsum |
 
-<br />
+<br/>
 
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/a-stave/RSS-Server-Side/blob/main/CONTRIBUTING.md) for templates and procedures. This will help mitigate issues while collaborating together.
 
-<br />
+<br/>
 
 ## License
 
